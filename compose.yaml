@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  voice-ws-app:
+    image: voiceapi:latest
+    container_name: voice-ws-app
+    ports:
+      - "6543:8000"
+    volumes:
+      - ./models:/app/models
+      - ./uploads:/app/uploads
+    command: ["--asr-provider", "cuda", "--tts-provider", "cuda", "--threads", "4"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
